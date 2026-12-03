@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Corner — Selected Work</title>
+<meta name="description" content="A working healthcare app prototype and five concept websites you can click through, not just look at.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1B28;--mut:#56677A;--bg:#E8EDF0;--line:#C9D3DA;--r:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.top b{font:700 18px "Bricolage Grotesque";letter-spacing:-.02em}
+.top nav{display:flex;gap:26px;font-size:14.5px}
+.top nav a{text-decoration:none;color:var(--mut)}.top nav a:hover{color:var(--ink)}
+.intro{padding:clamp(40px,8vw,96px) 0 clamp(36px,6vw,72px);display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.intro h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.intro p{color:var(--mut);max-width:400px;font-size:17px}
+/* rx */
+.rx{background:#06223A;color:#EAF4F8;border-radius:34px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1fr 440px;gap:clamp(24px,4vw,64px);align-items:center;position:relative;overflow:hidden}
+.rx:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 40%,rgba(31,216,234,.22),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(47,224,154,.12),transparent 70%);pointer-events:none}
+.rx>*{position:relative;min-width:0}
+.rx h2{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+.rx .sub{color:#A9C6D6;margin:16px 0 28px;max-width:470px}
+.steps{display:grid;gap:8px;list-style:none;padding:0}
+.steps button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);transition:background .25s,border-color .25s}
+.steps button:hover{background:rgba(255,255,255,.06)}
+.steps button[aria-current=true]{background:rgba(255,255,255,.12);border-color:rgba(143,240,216,.55)}
+.steps i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#14CFE6,#2FE09A);color:#06223A;font:700 15px "Bricolage Grotesque";font-style:normal}
+.steps b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.steps small{display:block;color:#A9C6D6;font-size:13.5px;line-height:1.4;margin-top:2px}
+.rx .links{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
+.rx .links a{color:#8FF0D8}
+.device{justify-self:center;width:390px;height:844px;transform-origin:top center;border-radius:54px;padding:10px;background:#0A0F14;box-shadow:0 0 0 2px #26323C,0 40px 90px rgba(0,0,0,.55);position:relative}
+.device iframe{width:100%;height:100%;border:0;border-radius:44px;background:#06223A;display:block}
+.dwrap{justify-self:center;width:390px}
+/* sites */
+section.work{padding:clamp(64px,9vw,120px) 0 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.sec-h p{color:var(--mut);max-width:380px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 3;border-radius:var(--r);padding:clamp(22px,3vw,34px);min-height:340px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(12,27,40,.18)}
+.card.big{grid-column:span 6;min-height:420px}
+.card .k{font-size:13.5px;opacity:.75}
+.card h3{font-size:clamp(2rem,4.2vw,3.5rem);margin:10px 0 12px}
+.card p{max-width:380px;opacity:.82}
+.card .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-top:26px;padding:12px 20px;border-radius:999px;align-self:flex-start;transition:gap .25s}
+.card:hover .go{gap:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{font-size:12.5px;padding:5px 11px;border-radius:99px;border:1px solid currentColor;opacity:.7}
+.deco{position:absolute;inset-inline-end:-30px;bottom:-60px;font:700 clamp(9rem,20vw,17rem)/1 "Bricolage Grotesque";letter-spacing:-.06em;opacity:.09;pointer-events:none;user-select:none}
+/* books */
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.book{border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#F4F7F8;transition:background .25s,border-color .25s}
+.book:hover{background:#fff;border-color:var(--ink)}
+.book b{font:700 20px "Bricolage Grotesque";letter-spacing:-.02em;display:block}
+.book small{color:var(--mut)}
+footer{padding:clamp(64px,9vw,110px) 0 56px}
+footer .big{font:700 clamp(2.4rem,7vw,6rem)/1 "Bricolage Grotesque";letter-spacing:-.04em;max-width:900px}
+footer .row{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:15px}
+footer .note{color:var(--mut);font-size:13.5px;margin-top:46px;max-width:620px}
+@media(max-width:1040px){.rx{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:1fr;gap:20px}.books{grid-template-columns:1fr}}
+@media(max-width:760px){.card,.card.big{grid-column:span 6;min-height:300px}.top nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>Design Corner</b><nav><a href="#rx">Rx app</a><a href="#sites">Websites</a><a href="#brand">Brand books</a><a href="#contact">Contact</a></nav></header>
+
+  <div class="intro">
+    <h1>Work you can use, not just look at.</h1>
+    <p>A healthcare app prototype that runs end to end, and five website concepts built to be clicked through. Start with the phone below.</p>
+  </div>
+
+  <section class="rx" id="rx" aria-labelledby="rxh">
+    <div>
+      <h2 id="rxh">Rx, a health app for Egypt</h2>
+      <p class="sub">Patient app prototype: book a doctor, collect a prescription, compare pharmacies, read lab results, join a video visit. Arabic and English, right-to-left included.</p>
+      <ol class="steps" id="steps"></ol>
+      <div class="links"><a href="rx/" target="_blank" rel="noopener">Open full screen</a><a href="#" id="restart">Restart the demo</a></div>
+    </div>
+    <div class="dwrap" id="dwrap"><div class="device" id="device"><iframe id="rxf" src="rx/" title="Rx patient app prototype" loading="eager" allow="fullscreen"></iframe></div></div>
+  </section>
+
+  <section class="work" id="sites">
+    <div class="sec-h"><h2>Five concept websites</h2><p>Each one has a working interaction, not a static page. Open it and play with it.</p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="work" id="brand">
+    <div class="sec-h"><h2>Brand books</h2><p>The identity behind three of the sites: logo, colour, type and how they are used.</p></div>
+    <div class="books" id="books"></div>
+  </section>
+
+  <footer id="contact">
+    <div class="big">Have a project that needs to be experienced?</div>
+    <div class="row"><a href="https://designcorneragy.com" target="_blank" rel="noopener">designcorneragy.com</a><a href="https://behance.net/DesignCornerAgy" target="_blank" rel="noopener">Behance</a></div>
+    <p class="note">Every site on this page is a concept project for a fictional business. Names, menus, prices and bookings are made up for the demo, and nothing you submit is sent anywhere.</p>
+  </footer>
+</div>
+
+<script>
+/* ---- content: edit links here ---- */
+const SITES=[
+ {n:"Ember & Salt",k:"Restaurant · table booking",d:"Dinner follows the fire. Slide through the evening and the room, the heat and the dish change with the hour.",chips:["Hour slider","Tap-the-plate map","Table preview"],bg:"#211A17",fg:"#F3E3CA",btn:"#F3E3CA",btnfg:"#211A17",deco:"E&S",big:true,url:"https://claude.ai/artifact/GEqpiGzc5tAUUk8cYZGKCs"},
+ {n:"Melluvé",k:"Skincare store",d:"Soft colours and product-first pages for a skincare concept store.",chips:["Concept store"],bg:"#F1D9D3",fg:"#4A2630",btn:"#4A2630",btnfg:"#F1D9D3",deco:"Mv",url:"https://claude.ai/artifact/KFk9doP3GLg3Am6P5AFUgw"},
+ {n:"Forma Club",k:"Gym · memberships",d:"Bold type and big energy for a gym with simple membership choices.",chips:["Concept"],bg:"#E6402C",fg:"#FFF3EA",btn:"#111",btnfg:"#FFF3EA",deco:"F",url:"https://claude.ai/artifact/8Xyxr2PbsURrLHFULJFyf1"},
+ {n:"Lumera Clinic",k:"Dental & aesthetic clinic",d:"A calm, bright clinic site built around trust and easy booking.",chips:["Concept"],bg:"#DDEDEA",fg:"#10373A",btn:"#10373A",btnfg:"#DDEDEA",deco:"L",url:"https://claude.ai/artifact/8hZTQR2nL256VpYCP3v3Mu"},
+ {n:"Marsa Heights",k:"Real estate · compound",d:"Spacious, quiet and premium. A compound site that lets the place do the talking.",chips:["Concept"],bg:"#27302A",fg:"#E6DCC3",btn:"#E6DCC3",btnfg:"#27302A",deco:"M",url:"https://claude.ai/artifact/AZv8MF6yRusRR7Gcehv6B7"}
+];
+const BOOKS=[
+ {n:"Ember & Salt",u:"https://claude.ai/artifact/Ae3iMGHuFjhpTmTwH5SGMu"},
+ {n:"Lumera Clinic",u:"https://claude.ai/artifact/KEuUgsmQRiLaPsyaX1UtDk"},
+ {n:"Forma Club",u:"https://claude.ai/artifact/FguLKTV5o5o3HP9ZXnXtKD"}
+];
+const STEPS=[
+ ["welcome","First launch","Animated splash, then the welcome screen."],
+ ["home","Home","Next appointment, specialties, care journey."],
+ ["doctor","Book a doctor","Profile, branches, slots and price."],
+ ["rx","Digital prescription","Four medicines, ready to send to pharmacies."],
+ ["result","Lab result","CBC with ranges, sharing and revoke."],
+ ["video","Video visit","Device check, waiting room, session."]
+];
+/* ---- sites ---- */
+const esc=s=>s.replace(/&/g,"&amp;");
+document.getElementById("grid").innerHTML=SITES.map(s=>`<a class="card${s.big?" big":""}" href="${s.url}" target="_blank" rel="noopener" style="background:${s.bg};color:${s.fg}"><span class="deco" aria-hidden="true">${esc(s.deco)}</span><div><span class="k">${esc(s.k)}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join("")}</div></div><span class="go" style="background:${s.btn};color:${s.btnfg}">Enter the site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join("");
+document.getElementById("books").innerHTML=BOOKS.map(b=>`<a class="book" href="${b.u}" target="_blank" rel="noopener"><div><b>${esc(b.n)}</b><small>Brand book</small></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`).join("");
+/* ---- rx tour ---- */
+const f=document.getElementById("rxf"),ol=document.getElementById("steps");
+ol.innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><i>${i+1}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></button></li>`).join("");
+let cur=0,ready=false;
+function mark(i){cur=i;[...ol.querySelectorAll("button")].forEach((b,j)=>j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))}
+function go(i){mark(i);const send=()=>f.contentWindow.postMessage({rx:"jump",id:STEPS[i][0]},location.origin);ready?send():f.addEventListener("load",()=>{ready=true;setTimeout(send,200)},{once:true})}
+f.addEventListener("load",()=>{ready=true},{once:true});
+ol.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+document.getElementById("restart").addEventListener("click",e=>{e.preventDefault();go(0)});
+mark(0);
+/* scale the phone on narrow screens */
+function fit(){const w=document.getElementById("dwrap"),d=document.getElementById("device");const r=w.parentElement,cs=getComputedStyle(r),avail=Math.min(390,r.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight));const s=Math.min(1,avail/390);d.style.transform=s<1?`scale(${s})`:"";w.style.height=(844*s)+"px";w.style.width=(390*s)+"px"}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>
